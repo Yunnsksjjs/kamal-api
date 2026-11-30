@@ -1,8 +1,13 @@
 FROM golang:1.22-bookworm AS build
 WORKDIR /src
+
 COPY go.mod ./
+# optional sum if present
 COPY go.sum* ./
-RUN go mod download
+
+# tidy creates go.sum and resolves deps
+RUN go mod tidy
+
 COPY . .
 RUN CGO_ENABLED=0 GOOS=linux go build -o /out/shopify_checker .
 
